@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribuidora Magal</title>
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tus estilos personalizados -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboardStyle.css">
+    <link rel="stylesheet" href="/css/authStyle.css">
+    <link rel="icon" type="image/png" href="/img/Logo_Magal_circulo_maximo.png">
+    <link rel="apple-touch-icon" href="/img/Logo_Magal_circulo_maximo.png">
+    
+
+</head>
+<body>
+
+    <!-- NAVBAR SUPERMODERNO -->
+<header class="main-header">
+    <nav class="navbar">
+        <!-- Logo a la izquierda -->
+        <div class="nav-logo">
+            <a href="/">
+                <img src="/img/Logo_Magal_circulo_maximo.png" alt="Logo Distribuidora Magal" style="width:50px; height: 50px; object-fit: contain;">
+                <span>Distribuidora Magal</span>
+            </a>
+        </div>
+
+        <!-- Botón Hamburguesa para móviles -->
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <!-- Botones de navegación -->
+        <ul class="nav-menu">
+            
+            <!-- Facturación -->
+            <li class="nav-item dropdown" id="menu-facturacion">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> Facturación <i class="fa-solid fa-caret-down" style="font-size: 11px; margin-left: 3px;"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/facturas/nueva"><i class="fa-solid fa-file-circle-plus"></i> Nueva factura</a></li>
+                    <li><a href="/facturas/historial"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a></li>
+                </ul>
+            </li>
+
+            <!-- Clientes (Directo) -->
+            <li class="nav-item">
+                <a href="/clientes" class="nav-link">
+                    <i class="fa-solid fa-users"></i> Clientes
+                </a>
+            </li>
+
+            <!-- Productos -->
+            <li class="nav-item dropdown" id="menu-productos">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-boxes-stacked"></i> Productos <i class="fa-solid fa-caret-down" style="font-size: 11px; margin-left: 3px;"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/productos"><i class="fa-solid fa-box-open"></i> Ver productos</a></li>
+                    <li><a href="/products/admin/imagenes"><i class="fa-solid fa-images"></i> Agregar imagen</a></li>
+                </ul>
+            </li>
+
+            <!-- Usuarios -->
+            <li class="nav-item dropdown" id="menu-usuarios">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-user-gear"></i> Usuarios <i class="fa-solid fa-caret-down" style="font-size: 11px; margin-left: 3px;"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/usuarios/gestion"><i class="fa-solid fa-users-gear"></i> Gestión usuarios</a></li>
+                    <li><a href="/auth/register"><i class="fa-solid fa-user-plus"></i> Registrar usuario</a></li>
+                </ul>
+            </li>
+
+            <!-- Perfil y Salir -->
+            <% if (user) { %>
+                <li class="nav-item user-profile-item">
+                    <!-- Primera letra en mayúscula para el avatar -->
+                    <div class="user-avatar"><%= user.username.charAt(0).toUpperCase() %></div>
+                    
+                    <!-- Nombre del usuario logueado -->
+                    <span class="user-name-mobile"><%= user.username %></span>
+                </li>
+            <% } %>
+            <li class="nav-item">
+                <a href="/auth/logout" class="nav-link nav-btn-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i> Salir
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+
+    <main class="content-wrapper">

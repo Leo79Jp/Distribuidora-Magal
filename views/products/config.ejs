@@ -1,0 +1,68 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/config.css">
+
+<div class="config-wrapper">
+    <h1>Configurar Mapeo de Columnas por Hoja</h1>
+    <p>Asigna qué columna del Excel corresponde a cada campo para las hojas de tu archivo.</p>
+
+    <div class="config-card">
+        <form action="/productos/guardar-config" method="POST">
+            <input type="hidden" name="fileName" value="<%= fileName %>">
+
+            <div style="margin-bottom: 20px; font-weight: 600; color: #555;">
+                <i class="fa-solid fa-file-excel" style="color: #28a745;"></i> Total de hojas detectadas: <%= sheets.length %>
+            </div>
+
+            <!-- CONTENEDOR DE ACORDEONES -->
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px;">
+                <% sheets.forEach((sheetName, index) => { %>
+                    <details style="background: #f8f9fa; border-radius: 8px; border: 1px solid #dee2e6; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden;">
+                        
+                        <!-- ENCABEZADO COLAPSABLE (Siempre visible) -->
+                        <summary style="padding: 15px 20px; font-weight: bold; color: #007bff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: #fff; user-select: none;">
+                            <span style="font-size: 15px;">Hoja #<%= index + 1 %>: <%= sheetName %></span>
+                            <span style="font-size: 12px; color: #6c757d; font-weight: normal;">(Desplegar)</span>
+                        </summary>
+
+                        <!-- CONTENIDO INTERNO DE CADA HOJA -->
+                        <div style="padding: 15px; border-top: 1px solid #dee2e6; background: #f8f9fa;">
+                            <input type="hidden" name="mappings[<%= index %>][sheet_name]" value="<%= sheetName %>">
+
+                            <div class="mapping-grid">
+                                <div class="mapping-field">
+                                    <label>Col. Código (Índice):</label>
+                                    <input type="number" name="mappings[<%= index %>][col_code]" value="<%= existingConfigs[sheetName] ? existingConfigs[sheetName].col_code : 0 %>" required>
+                                    <small>Ej: 0=A, 1=B...</small>
+                                </div>
+                                <div class="mapping-field">
+                                    <label>Col. Artículo (Índice):</label>
+                                    <input type="number" name="mappings[<%= index %>][col_name]" value="<%= existingConfigs[sheetName] ? existingConfigs[sheetName].col_name : 1 %>" required>
+                                    <small>Ej: 0=A, 1=B...</small>
+                                </div>
+                                <div class="mapping-field">
+                                    <label>Col. Marca (Índice/-1):</label>
+                                    <input type="number" name="mappings[<%= index %>][col_brand]" value="<%= existingConfigs[sheetName] ? existingConfigs[sheetName].col_brand : 2 %>">
+                                    <small>Ej: 0=A, 1=B...</small>
+                                </div>
+                                <div class="mapping-field">
+                                    <label>Col. Precio (Índice):</label>
+                                    <input type="number" name="mappings[<%= index %>][col_price]" value="<%= existingConfigs[sheetName] ? existingConfigs[sheetName].col_price : 3 %>" required>
+                                    <small>Ej: 0=A, 1=B...</small>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                <% }) %>
+            </div>
+
+            <!-- BOTÓN FLOTANTE/STICKY AL PIE DE PÁGINA -->
+            <div style="position: sticky; bottom: 20px; background: rgba(255, 255, 255, 0.95); padding: 15px; border-radius: 8px; border: 1px solid #ddd; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 100;">
+                <button type="submit" style="background: #28a745; color: white; border: none; padding: 12px 30px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; width: 100%;">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Configuración y Procesar Importación
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

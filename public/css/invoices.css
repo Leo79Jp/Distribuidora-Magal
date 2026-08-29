@@ -1,0 +1,167 @@
+/* Estilos específicos para la sección de Facturación */
+.invoice-wrapper {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.invoice-wrapper h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.invoice-wrapper p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.invoice-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    border: 1px solid #eaeaea;
+}
+
+.invoice-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #34495e;
+}
+
+/* Tabla de ítems interactiva */
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.invoice-table th {
+    background: #f8f9fa;
+    color: #333;
+    padding: 10px;
+    border-bottom: 2px solid #dee2e6;
+    font-size: 14px;
+    text-align: left;
+}
+
+.invoice-table td {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.invoice-table input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.invoice-table input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Sección de Totales Estilo Ticket / Factura */
+.totals-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.totals-box {
+    width: 320px;
+    background: #fdfdfd;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.total-row.final {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+    border-top: 2px solid #ddd;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.total-row input {
+    width: 80px;
+    padding: 4px;
+    text-align: right;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Botones */
+.btn-add-item {
+    background: #17a2b8;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.btn-add-item:hover {
+    background: #138496;
+}
+
+.btn-remove {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-remove:hover {
+    background: #c82333;
+}
+
+.btn-submit-invoice {
+    background: #007bff;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-submit-invoice:hover {
+    background: #0056b3;
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES (Márgenes mínimos)
+   ========================================== */
+@media (max-width: 768px) {
+
+    .invoice-wrapper{
+        padding: 0rem;
+    }
+    .btn-action{
+        text-align: center;
+    }
+}

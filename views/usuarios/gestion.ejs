@@ -1,0 +1,72 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/usuarios.css">
+
+<div class="user-wrapper">
+    <h1>Gestión de Usuarios</h1>
+    <p>Lista de operadores registrados en el sistema de Distribuidora Magal.</p>
+
+    <% if (error) { %>
+        <div style="background: #f8d7da; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #f5c6cb; font-size: 14px;">
+            <%= error %>
+        </div>
+    <% } %>
+
+    <% if (message) { %>
+        <div style="background: #d4edda; color: #155724; padding: 12px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #c3e6cb; font-size: 14px;">
+            <%= message %>
+        </div>
+    <% } %>
+
+    <div class="user-card" style="overflow-x: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+            <h3 style="margin: 0; color: #333; font-size: 18px;">Usuarios del Sistema</h3>
+            <a href="/auth/register" class="btn-user-primary">
+                <i class="fa-solid fa-user-plus"></i> Nuevo Usuario
+            </a>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; min-width: 500px;">
+            <thead>
+                <tr style="background: #f1f5f9; color: #475569; border-bottom: 2px solid #e2e8f0;">
+                    <th style="padding: 10px;">ID</th>
+                    <th style="padding: 10px;">Usuario</th>
+                    <th style="padding: 10px;">Email</th>
+                    <th style="padding: 10px;">Registro</th>
+                    <th style="padding: 10px; text-align: center;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (usuarios && usuarios.length > 0) { %>
+                    <% usuarios.forEach(user => { %>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 10px; color: #64748b;">#<%= user.id %></td>
+                            <td style="padding: 10px; font-weight: 600; color: #1e293b;">
+                                <i class="fa-solid fa-user" style="color: var(--primary); margin-right: 6px;"></i> <%= user.username %>
+                            </td>
+                            <td style="padding: 10px; color: #475569;"><%= user.email || 'No registrado' %></td>
+                            <td style="padding: 10px; color: #64748b;">
+                                <%= user.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A' %>
+                            </td>
+                            <td style="padding: 10px; text-align: center; display: flex; justify-content: center; gap: 12px; align-items: center;">
+                                <a href="/usuarios/editar/<%= user.id %>" style="color: #f59e0b; font-size: 16px; text-decoration: none;" title="Editar usuario">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <form action="/usuarios/eliminar/<%= user.id %>" method="POST" style="display:inline;" onsubmit="return confirm('¿Estás seguro de eliminar este usuario?');">
+                                    <button type="submit" style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 16px;" title="Eliminar usuario">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="5" style="padding: 20px; text-align: center; color: #64748b;">No hay otros usuarios registrados.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

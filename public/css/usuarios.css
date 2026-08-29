@@ -1,0 +1,83 @@
+/* ==========================================
+   ESTILOS PARA GESTIÓN Y EDICIÓN DE USUARIOS
+   ========================================== */
+.user-wrapper {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.user-wrapper h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.user-wrapper p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.user-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    border: 1px solid #eaeaea;
+    box-sizing: border-box;
+}
+
+/* Botón principal */
+.btn-user-primary {
+    background: var(--primary, #4f46e5);
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-user-primary:hover {
+    opacity: 0.9;
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES (Márgenes mínimos)
+   ========================================== */
+@media (max-width: 768px) {
+    .user-wrapper {
+        /* Reducimos casi a cero el margen lateral para que se peguen a los bordes */
+        padding: 0 4px !important; 
+        margin: 10px auto;
+    }
+
+    .user-card {
+        /* Achicamos el relleno interno de la tarjeta para ganar espacio en la tabla o inputs */
+        padding: 10px 8px !important; 
+        border-radius: 6px;
+    }
+
+    .user-wrapper h1 {
+        font-size: 20px;
+        padding: 0 4px;
+    }
+
+    .user-wrapper p {
+        padding: 0 4px;
+        font-size: 13px;
+    }
+    .content-wrapper {
+        padding: 1rem;
+    }
+}

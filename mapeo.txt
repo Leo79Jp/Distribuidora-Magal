@@ -1,0 +1,30 @@
+Mapeo de Solapas de Excel a Módulos Web
+* Facturación (La pantalla principal)
+
+Qué hace en Excel: Carga ítems, datos del cliente y manda a imprimir.
+
+En tu Web: Será una vista interactiva (ej. /facturas/nueva) donde el usuario selecciona un cliente, agrega filas dinámicas de productos (con cantidad, precio, etc.) y genera la factura (que luego se puede renderizar lista para imprimir usando CSS @media print).
+
+* Clientes (La agenda)
+
+Qué hace en Excel: Tabla con columnas: Código, Nombre cliente, Dirección y Ciudad.
+
+En tu Web: Una sección /clientes con un CRUD básico (Listar, Agregar, Editar). Temporalmente puedes guardarlos en un archivo JSON o una base de datos ligera como SQLite o MongoDB.
+
+* Histórico de Facturas (Buscador / Detalle)
+
+Qué hace en Excel: Ingresa el número de factura y trae los datos ya emitidos.
+
+En tu Web: Una vista de búsqueda o consulta (/facturas/buscar o /facturas/:id) donde, al ingresar el número, el sistema busca en el registro y muestra la factura tal cual fue emitida.
+
+* Lista de Productos (Lista externa)
+
+Qué hace en Excel: Una solapa de respaldo para traer los productos a las facturas.
+
+En tu Web: Un módulo de /productos (Código, Descripción, Precio Unitario) que alimentará los selectores o buscadores de la pantalla de Facturación para que no tengan que escribir los nombres a mano.
+
+* Base de Datos de Facturas Anteriores (Historial general)
+
+Qué hace en Excel: Un listado masivo acumulado de todas las facturas pasadas.
+
+En tu Web: Una vista tipo tabla resumen (/facturas) con filtros por fecha o cliente, que sirve como reporte general.

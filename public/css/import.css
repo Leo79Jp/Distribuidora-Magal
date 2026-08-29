@@ -1,0 +1,99 @@
+/* ==========================================
+   ESTILOS GENERALES (PC / ESCRITORIO)
+   ========================================== */
+.import-wrapper {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.import-wrapper h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.import-wrapper p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.import-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    border: 1px solid #eaeaea;
+    box-sizing: border-box;
+}
+
+/* Botones principales */
+.btn-import-primary {
+    background: #28a745;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.btn-import-primary:hover {
+    background: #218838;
+}
+
+.btn-import-secondary {
+    background: #6c757d;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    line-height: 24px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.btn-import-secondary:hover {
+    background: #5a6268;
+}
+
+
+/* ==========================================
+   DISEÑO RESPONSIVO PARA CELULARES
+   ========================================== */
+@media (max-width: 768px) {
+    .import-wrapper {
+        padding: 0 6px !important; /* Se pega más a los bordes de la pantalla */
+        margin: 10px auto;
+    }
+
+    .import-card {
+        padding: 15px 10px !important;
+    }
+
+    .import-wrapper h1 {
+        font-size: 22px;
+    }
+
+    /* Ajustamos los botones para que se apilen o distribuyan bien en móviles si es necesario */
+    .import-buttons-flex {
+        flex-direction: column;
+    }
+    
+    .import-buttons-flex a, 
+    .import-buttons-flex button {
+        width: 100%;
+        text-align: center;
+    }
+}

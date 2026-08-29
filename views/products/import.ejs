@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/import.css">
+
+<div class="import-wrapper">
+    <h1>Importar Catálogo de Productos</h1>
+    <p>Sube tu archivo Excel con múltiples hojas (hasta 50). El sistema detectará las columnas y generará la lista sábana unificada.</p>
+
+    <% if (error) { %>
+        <div style="background: #f8d7da; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #f5c6cb; font-size: 14px;">
+            <%= error %>
+        </div>
+    <% } %>
+
+    <% if (message) { %>
+        <div style="background: #d4edda; color: #155724; padding: 12px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #c3e6cb; font-size: 14px;">
+            <%= message %>
+        </div>
+    <% } %>
+
+    <div class="import-card">
+        <form action="/productos/configurar-hojas" method="POST" enctype="multipart/form-data">
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 10px; color: #444; font-size: 14px;">Seleccionar archivo Excel (.xlsx / .xls):</label>
+                <input type="file" name="excelFile" accept=".xlsx, .xls" required style="padding: 10px; border: 1px solid #ccc; border-radius: 6px; width: 100%; background: #fdfdfd; box-sizing: border-box; font-size: 14px;">
+            </div>
+
+            <div style="background: #e9ecef; padding: 15px; border-radius: 6px; margin-bottom: 25px; font-size: 13px; color: #555;">
+                <strong>💡 Recomendación:</strong> El sistema buscará automáticamente en cada hoja las columnas de <em>Código, Artículo/Descripción, Marca y Precio</em>. Las filas vacías o sin precio serán descartadas.
+            </div>
+
+            <div class="import-buttons-flex" style="display: flex; gap: 10px;">
+                <button type="submit" class="btn-import-primary" style="flex: 1;">Procesar e Importar Hojas</button>
+                <a href="/facturas/nueva" class="btn-import-secondary">Ir a Facturar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

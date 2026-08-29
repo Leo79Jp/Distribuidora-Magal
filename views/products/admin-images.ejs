@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/admin-images.css">
+
+<div class="img-admin-wrapper">
+    <h1>Gestión de Imágenes de Productos</h1>
+    <p>Asocia una imagen a un producto por su código. Puedes subir un archivo local desde tu PC o pegar una URL externa.</p>
+
+    <% if (error) { %>
+        <div style="background: #f8d7da; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #f5c6cb; font-size: 14px;">
+            <%= error %>
+        </div>
+    <% } %>
+
+    <% if (message) { %>
+        <div style="background: #d4edda; color: #155724; padding: 12px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #c3e6cb; font-size: 14px;">
+            <%= message %>
+        </div>
+    <% } %>
+
+    <!-- Tarjeta 1: Subir Imágenes -->
+    <div class="img-admin-card">
+        <form action="/products/admin/imagenes" method="POST" enctype="multipart/form-data">
+            <div class="img-admin-field">
+                <label>Código del Producto:</label>
+                <input type="text" name="product_code" required placeholder="Ej: 1025">
+            </div>
+
+            <div class="img-admin-field">
+                <label>Subir imagen desde la PC:</label>
+                <input type="file" name="image_file" accept="image/*">
+            </div>
+
+            <div class="img-admin-field" style="margin-bottom: 25px;">
+                <label>O pegar enlace / URL externa (Opcional):</label>
+                <input type="text" name="image_url_text" placeholder="https://ejemplo.com/imagen.jpg">
+            </div>
+
+            <div style="background: #e9ecef; padding: 15px; border-radius: 6px; margin-bottom: 25px; font-size: 13px; color: #555;">
+                <strong>💡 Nota:</strong> Si el producto ya tenía una imagen cargada con anterioridad, esta será reemplazada automáticamente por la nueva.
+            </div>
+
+            <div class="img-buttons-flex" style="display: flex; gap: 10px;">
+                <button type="submit" class="btn-img-primary" style="flex: 1;">Guardar Imagen</button>
+                <a href="/catalogo" target="_blank" rel="noopener noreferrer" class="btn-img-secondary">Ver Catálogo (Pestaña nueva)</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tarjeta 2: Control de Precios -->
+    <div class="img-admin-card">
+        <h3>Control de Precios del Catálogo</h3>
+        <p>Decide si los clientes pueden visualizar los precios de los productos en tiempo real.</p>
+        
+        <form action="/products/admin/config-precios" method="POST" style="margin-top: 15px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="mostrarPrecios" name="mostrarPrecios" <%= mostrarPrecios ? 'checked' : '' %> onchange="this.form.submit()" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="mostrarPrecios" style="font-weight: 600; cursor: pointer; color: #333; font-size: 14px;">
+                    Mostrar precios a los clientes en el catálogo público
+                </label>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

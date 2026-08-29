@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/facturas.css">
+
+<div class="invoice-wrapper">
+    <h1>Histórico de Facturas</h1>
+    <p>Consulta de comprobantes emitidos en el sistema.</p>
+
+    <!-- FORMULARIO DE FILTROS -->
+    <form action="/facturas/historial" method="GET" class="filter-form" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; border: 1px solid #e9ecef;">
+        <div style="flex: 1; min-width: 220px;">
+            <label for="client_id" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 5px;">Filtrar por Cliente</label>
+            <select name="client_id" id="client_id" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="">-- Todos los Clientes --</option>
+                <% clients.forEach(c => { %>
+                    <option value="<%= c.id %>" <%= typeof selectedClient !== 'undefined' && selectedClient == c.id ? 'selected' : '' %>>
+                        <%= c.name %>
+                    </option>
+                <% }) %>
+            </select>
+        </div>
+
+        <div style="flex: 1; min-width: 200px;">
+            <label for="sort" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 5px;">Ordenar por</label>
+            <select name="sort" id="sort" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="id_desc" <%= typeof selectedSort !== 'undefined' && selectedSort === 'id_desc' ? 'selected' : '' %>>Más recientes (Nº Factura)</option>
+                <option value="id_asc" <%= typeof selectedSort !== 'undefined' && selectedSort === 'id_asc' ? 'selected' : '' %>>Más antiguas (Nº Factura)</option>
+                <option value="date_desc" <%= typeof selectedSort !== 'undefined' && selectedSort === 'date_desc' ? 'selected' : '' %>>Fecha (Reciente a Antigua)</option>
+                <option value="date_asc" <%= typeof selectedSort !== 'undefined' && selectedSort === 'date_asc' ? 'selected' : '' %>>Fecha (Antigua a Reciente)</option>
+            </select>
+        </div>
+
+        <div>
+            <button type="submit" style="background: #007bff; color: white; border: none; padding: 9px 16px; border-radius: 4px; font-weight: bold; cursor: pointer;">
+                Filtrar
+            </button>
+            <a href="/facturas/historial" style="background: #6c757d; color: white; padding: 9px 12px; border-radius: 4px; text-decoration: none; font-size: 13px; display: inline-block; margin-left: 5px;">
+                Limpiar
+            </a>
+        </div>
+    </form>
+
+    <div class="invoice-card">
+        <table class="invoice-table">
+            <thead>
+                <tr>
+                    <th>Nº Factura</th>
+                    <th>Cliente</th>
+                    <th>Total ($)</th>
+                    <th>Fecha y Hora</th>
+                    <th style="text-align: center;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (invoices.length === 0) { %>
+                    <tr><td colspan="5" style="text-align: center; color: #888; padding: 20px;">No se encontraron facturas con los filtros seleccionados.</td></tr>
+                <% } else { %>
+                    <% invoices.forEach(inv => { %>
+                        <tr>
+                            <td><strong>#<%= inv.id %></strong></td>
+                            <td><%= inv.client_name || 'Cliente Genérico / Eliminado' %></td>
+                            <td><strong>$<%= Number(inv.total).toLocaleString('es-AR', { minimumFractionDigits: 2 }) %></strong></td>
+                            <td><%= new Date(inv.created_at).toLocaleString('es-AR') %></td>
+                            <td style="text-align: center;">
+                                <a href="/facturas/ver/<%= inv.id %>" class="btn-action" style="background: #007bff; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block;">
+                                    👁️ Ver
+                                </a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

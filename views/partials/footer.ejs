@@ -1,0 +1,76 @@
+</main> <!-- Cierre del content-wrapper -->
+
+    <!-- FOOTER MODERNO Y LIMPIO -->
+    <footer class="main-footer">
+        <div class="footer-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+            <div class="footer-brand">
+                <h3 style="color: #ffffff; margin-bottom: 0.25rem;">Distribuidora Magal</h3>
+                <p style="margin: 0; font-size: 0.9rem;">Sistema de gestión y facturación optimizado.</p>
+            </div>
+            
+            <div class="footer-info" style="text-align: right;">
+                <p style="margin: 0; font-size: 0.85rem; color: #94a3b8;">
+                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Sesión segura activa
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Distribuidora Magal. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+<!-- Script para el menú hamburguesa responsivo -->
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+    </script>
+
+<!-- SCRIPT DE NAVEGACIÓN ACTIVA (Usando tus variables de estilo) -->
+    <script>
+        window.addEventListener("load", function() {
+            const ruta = window.location.pathname.toLowerCase().trim();
+            let menuId = null;
+
+            // 1. Identificar menús desplegables
+            if (ruta.includes('/facturas')) {
+                menuId = 'menu-facturacion';
+            } else if (ruta.includes('/productos') || ruta.includes('/products/admin')) {
+                menuId = 'menu-productos';
+            } else if (ruta.includes('/auth/register') || ruta.includes('/usuarios')) {
+                menuId = 'menu-usuarios';
+            }
+
+            if (menuId) {
+                const elementoMenu = document.getElementById(menuId);
+                if (elementoMenu) {
+                    const linkPrincipal = elementoMenu.querySelector('.nav-link');
+                    if (linkPrincipal) {
+                        // Usamos un fondo basado en tu --primary con transparencia para que combine exacto
+                        linkPrincipal.style.setProperty('background-color', 'rgba(79, 70, 229, 0.5)', 'important');
+                        linkPrincipal.style.setProperty('color', '#ffffff', 'important');
+                        linkPrincipal.style.borderRadius = '6px';
+                    }
+                }
+            } 
+            
+            // 2. Identificar enlaces directos (como Clientes)
+            const linksDirectos = document.querySelectorAll('.nav-menu > .nav-item > a');
+            linksDirectos.forEach(l => {
+                const href = l.getAttribute('href');
+                if (href && ruta === href.toLowerCase()) {
+                    l.style.setProperty('background-color', 'rgba(79, 70, 229, 0.5)', 'important');
+                    l.style.setProperty('color', '#ffffff', 'important');
+                    l.style.borderRadius = '6px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

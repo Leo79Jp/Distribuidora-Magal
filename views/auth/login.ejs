@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Distribuidora Magal</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos generales y específicos de auth -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/authStyle.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/img/Logo_Magal_circulo_maximo.png">
+</head>
+<body class="auth-body">
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="/img/Logo_Magal_circulo_maximo.png" alt="Logo" class="auth-logo">
+                <h2>Iniciar Sesión</h2>
+                <p>Distribuidora Magal</p>
+            </div>
+
+            <% if (error) { %>
+                <div class="alert-error">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/auth/login" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="username"><i class="fa-solid fa-user"></i> Usuario</label>
+                    <input type="text" id="username" name="username" placeholder="Ej: Leo" required autocomplete="username" value ="Leo">
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="Ej: 123" required autocomplete="current-password" value ="123Admin">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-right-to-bracket"></i> Ingresar
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                            <p>&copy; 2026 Distribuidora Magal. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

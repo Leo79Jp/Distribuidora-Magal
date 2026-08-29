@@ -1,0 +1,286 @@
+/* ==========================================================================
+   CSS EXCLUSIVO PARA EL HEADER Y MENÚ HAMBURGUESA
+   ========================================================================== */
+header {
+    background: #2c3e50;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-header {
+    display: flex;
+    flex-direction: row; /* Todo en fila para PC */
+    align-items: center;
+    gap: 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.nav-header h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap; /* Evita que el título se rompa */
+}
+
+/* Ocultar elementos de móvil en PC */
+.top-bar { display: none; }
+.btn-menu-mobile { display: none; }
+.btn-salir-movil { display: none; }
+.btn-salir-pc { display: block; }
+
+/* Botón Salir */
+.btn-salir {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-salir:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+}
+
+/* Contenedor del buscador y controles en PC */
+.buscador-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1; /* Se estira para ocupar el espacio central */
+    width: auto;
+}
+
+#buscador {
+    flex: 1;
+    min-width: 150px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+    height: 38px;
+}
+
+.controles-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.select-categoria-pc {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    height: 38px;
+}
+
+#btn-limpiar, .btn-toggle {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #4A90E2;
+    color: white;
+    flex-shrink: 0;
+}
+
+#btn-limpiar { 
+    background: #95a5a6; 
+}
+#btn-limpiar:hover { 
+    background: #7f8c8d; 
+    transform: rotate(180deg);
+}
+
+.select-categoria-movil { display: none; }
+
+/* ==========================================================================
+   ADAPTACIÓN MÓVIL (Menor a 600px)
+   ========================================================================== */
+@media (max-width: 600px) {
+    header {
+        padding: 8px 10px;
+    }
+
+    .nav-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .nav-header h1 {
+        font-size: 1.15rem;
+    }
+
+    .btn-menu-mobile {
+        display: block;
+        position: absolute;
+        right: 15px;
+        top: 8px;
+        background: #34495e;
+        color: white;
+        border: 1px solid #4a6fa5;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .btn-salir-pc { display: none; }
+
+    .buscador-container {
+        display: none; /* Oculto por defecto, se abre con hamburguesa */
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 5px;
+    }
+
+    .buscador-container.activo {
+        display: flex; 
+    }
+
+    .controles-wrapper {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        gap: 8px;
+        justify-content: space-between;
+    }
+
+    .select-categoria-movil, 
+    #btn-limpiar, 
+    .btn-toggle {
+        flex: 1;
+        width: auto !important;
+        height: 40px !important;
+    }
+
+    .select-categoria-pc { display: none; }
+
+    .select-categoria-movil { 
+        display: block; 
+        position: relative; 
+        height: 40px; 
+    }
+    
+    #btn-filtro-movil { 
+        width: 100%; 
+        height: 100%; 
+        border-radius: 8px; 
+        background: #fff; 
+        border: 1px solid #ccc; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    #filtro-categoria-touch { 
+        position: absolute; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        height: 100%; 
+        opacity: 0; 
+    }
+
+    .btn-salir-movil {
+        display: block !important;
+        width: 100% !important;
+        height: 40px !important;
+        text-align: center;
+        line-height: 24px;
+    }
+
+    #buscador {
+        width: 100% !important;
+        max-width: none !important;
+        height: 40px !important;
+    }
+}
+
+/* ==========================================================================
+   PROTECCIÓN DE IMÁGENES
+   ========================================================================== */
+.tarjeta-producto img {
+    max-height: 120px !important;
+    object-fit: contain !important;
+}
+
+/* Estilos para los nuevos botones de descarga */
+.botones-descarga-wrapper {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.btn-descarga {
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: white;
+    transition: background 0.3s, transform 0.2s;
+    white-space: nowrap;
+}
+
+.btn-excel {
+    background-color: #27ae60; /* Verde clásico de Excel */
+}
+
+.btn-excel:hover {
+    background-color: #219653;
+    transform: translateY(-1px);
+}
+
+.btn-pdf {
+    background-color: #c0392b; /* Rojo clásico de PDF */
+}
+
+.btn-pdf:hover {
+    background-color: #a93226;
+    transform: translateY(-1px);
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    .botones-descarga-wrapper {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+    }
+    .btn-descarga {
+        flex: 1;
+        height: 40px !important;
+    }
+}

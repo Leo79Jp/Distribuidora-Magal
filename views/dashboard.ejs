@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<div class="dashboard-container">
+    <!-- COLUMNA IZQUIERDA: Bienvenida e Info -->
+    <div class="dashboard-welcome">
+        <div class="badge-system">
+            <i class="fa-solid fa-bolt"></i> Sistema de Gestión Activo
+        </div>
+        <h1>Bienvenido/a, <span><%= user.username %></span></h1>
+        <p>Panel de control principal de <strong>Distribuidora Magal</strong>. Selecciona una de las opciones de acceso rápido para gestionar el sistema de forma ágil.</p>
+    </div>
+
+    <!-- COLUMNA DERECHA: Grilla con los 7 botones de acceso rápido -->
+    <div class="quick-actions-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        
+        <!-- 1. Nueva Factura -->
+        <a href="/facturas/nueva" class="action-card featured">
+            <div class="action-icon">
+                <i class="fa-solid fa-file-circle-plus"></i>
+            </div>
+            <h3>Nueva Factura</h3>
+            <p>Generar comprobantes y cargar ítems.</p>
+        </a>
+
+        <!-- 2. Historial de Facturas -->
+        <a href="/facturas/historial" class="action-card">
+            <div class="action-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <h3>Histórico</h3>
+            <p>Consulta de facturas pasadas.</p>
+        </a>
+
+        <!-- 3. Clientes -->
+        <a href="/clientes" class="action-card">
+            <div class="action-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <h3>Clientes</h3>
+            <p>Gestión de agenda y datos.</p>
+        </a>
+
+        <!-- 4. Ver Productos -->
+        <a href="/productos" class="action-card">
+            <div class="action-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3>Productos</h3>
+            <p>Lista externa y precios.</p>
+        </a>
+
+        <!-- 5. Agregar Imagen -->
+        <a href="/products/admin/imagenes" class="action-card">
+            <div class="action-icon">
+                <i class="fa-solid fa-images"></i>
+            </div>
+            <h3>Imágenes</h3>
+            <p>Asignar fotos a productos.</p>
+        </a>
+
+        <!-- 6. Gestión de Usuarios -->
+        <a href="/usuarios/gestion" class="action-card">
+            <div class="action-icon">
+                <i class="fa-solid fa-users-gear"></i>
+            </div>
+            <h3>Gestión Usuarios</h3>
+            <p>Administrar cuentas activas.</p>
+        </a>
+
+    </div>
+</div>
+
+<%- include('partials/footer') %>

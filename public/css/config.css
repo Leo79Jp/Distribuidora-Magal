@@ -1,0 +1,97 @@
+/* ==========================================
+   ESTILOS GENERALES (PC / ESCRITORIO)
+   ========================================== */
+.config-wrapper {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.config-wrapper h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.config-wrapper p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.config-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    border: 1px solid #eaeaea;
+    box-sizing: border-box;
+}
+
+/* Grilla de 4 columnas para PC */
+.mapping-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.mapping-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.mapping-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+.mapping-field input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.mapping-field small {
+    color: #666;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+
+/* ==========================================
+   DISEÑO RESPONSIVO PARA CELULARES
+   ========================================== */
+@media (max-width: 768px) {
+    .config-wrapper {
+        padding: 0px !important; /* Se pega más a los bordes de la pantalla */
+        margin: 10px auto;
+    }
+
+    .config-card {
+        padding: 15px 10px !important;
+    }
+
+    .config-wrapper h1 {
+        font-size: 22px;
+    }
+
+    /* En celulares, pasamos la grilla de 4 columnas a 2 columnas para que no se amontonen */
+    .mapping-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px;
+    }
+    h1, p{
+        text-align: center;
+    }
+}

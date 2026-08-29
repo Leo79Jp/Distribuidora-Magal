@@ -1,0 +1,352 @@
+/* ==========================================
+   ESTILOS GENERALES (PC / ESCRITORIO)
+   ========================================== */
+.invoice-wrapper {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.invoice-wrapper h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.invoice-wrapper p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.invoice-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    border: 1px solid #eaeaea;
+    box-sizing: border-box;
+}
+
+
+/* Cabecera de Factura y Logo */
+.invoice-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eaeaea;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.company-logo {
+    max-height: 60px;
+    width: auto;
+}
+
+.invoice-meta {
+    text-align: right;
+}
+
+/* Caja de Datos del Cliente */
+.client-box {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border: 1px solid #e9ecef;
+}
+
+
+
+.invoice-table th {
+    background: #f8f9fa;
+    color: #333;
+    font-weight: 600;
+    padding: 10px;
+    border-bottom: 2px solid #dee2e6;
+    text-align: left;
+}
+
+.invoice-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eaeaea;
+    vertical-align: middle;
+}
+
+/* Inputs dentro de tablas dinámicas (Nueva Factura) */
+.invoice-table input[type="text"],
+.invoice-table input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+/* Botones de Acción y Acciones Rápidas */
+.print-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-print { background: #6c757d; color: white; }
+.btn-print:hover { background: #5a6268; }
+
+.btn-pdf { background: #dc3545; color: white; }
+.btn-pdf:hover { background: #c82333; }
+
+.btn-history { background: #17a2b8; color: white; }
+.btn-history:hover { background: #138496; }
+
+.btn-remove {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-remove:hover { background: #c82333; }
+
+.btn-add-item {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.btn-add-item:hover { background: #218838; }
+
+.btn-submit-invoice {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-submit-invoice:hover { background: #0069d9; }
+
+/* Sección de Totales (Nueva Factura) */
+.totals-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.totals-box {
+    width: 320px;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    font-size: 14px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.total-row input[type="number"] {
+    width: 90px;
+    padding: 4px;
+    text-align: right;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.total-row.final {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 2px solid #333;
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+/* Contenedor principal para la vista normal */
+.invoice-print-container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eaeaea;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 900px; /* Ancho cómodo para PC */
+    margin: 0 auto;
+}
+
+/* Forzar que la tabla y los bloques usen el 100% real */
+.invoice-table {
+    width: 100% !important;
+    /* border-collapse: collapse; */
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+@media print {
+    /* 1. Ocultamos toda la página por defecto */
+    body * {
+        visibility: hidden !important;
+    }
+
+    /* 2. Hacemos visible EXCLUSIVAMENTE la tarjeta de la factura */
+    #invoiceCard, #invoiceCard * {
+        visibility: visible !important;
+    }
+
+    /* 3. Posicionamiento y MARGEN INTERIOR (padding) */
+    #invoiceCard {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        
+        /* AQUÍ ESTÁ EL TRUCO: Padding interno para que los elementos no queden pegados a los bordes */
+        padding: 25px !important; 
+        
+        box-sizing: border-box !important;
+    }
+
+    /* 4. Forzamos la cabecera para que no se rompa */
+    .invoice-header-info {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    /* 5. Aseguramos que la tabla sea visible y ancha */
+    .invoice-table {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+    }
+}
+
+/* Tabla flexible */
+.invoice-table {
+    width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: collapse;
+}
+
+/* Distribución limpia por columnas */
+.invoice-table th:nth-child(1), .invoice-table td:nth-child(1) { width: 12%; } /* Código */
+.invoice-table th:nth-child(2), .invoice-table td:nth-child(2) { width: 34%; } /* Artículo */
+.invoice-table th:nth-child(3), .invoice-table td:nth-child(3) { width: 9%; }  /* Unidades */
+.invoice-table th:nth-child(4), .invoice-table td:nth-child(4) { width: 15%; } /* Precio Unit. */
+.invoice-table th:nth-child(5), .invoice-table td:nth-child(5) { width: 10%; } /* Desc */
+.invoice-table th:nth-child(6), .invoice-table td:nth-child(6) { width: 15%; } /* Total (Más espacio para que no se corte) */
+.invoice-table th:nth-child(7), .invoice-table td:nth-child(7) { width: 5%; text-align: center; } /* Acción */
+
+/* Asegurar que los inputs dentro de la tabla respiren y se adapten */
+.invoice-table td input {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Estilo limpio para el input de total read-only */
+.item-total {
+    background: #f1f1f1;
+    border: 1px solid #ddd;
+    text-align: right;
+    font-weight: bold;
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVO PARA CELULARES
+   ========================================== */
+@media (max-width: 768px) {
+    .invoice-wrapper {
+        padding: 0 6px !important;
+        margin: 10px auto;
+    }
+
+    .invoice-card, 
+    .invoice-print-container {
+        padding: 12px 8px !important;
+    }
+
+    .invoice-wrapper h1 {
+        font-size: 22px;
+    }
+
+    .invoice-header-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .invoice-meta {
+        text-align: left;
+    }
+
+    /* Solución prolija para tablas en celular: scroll horizontal sin romper anchos */
+    .invoice-table {
+        display: block !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .invoice-table thead,
+    .invoice-table tbody,
+    .invoice-table tr {
+        display: table !important;
+        width: 100% !important;
+        min-width: 600px; /* Fuerza un ancho mínimo para que los inputs no se aplasten */
+    }
+
+    .invoice-table td, 
+    .invoice-table th {
+        padding: 6px 4px !important;
+    }
+
+    .print-actions {
+        flex-direction: column;
+    }
+
+    .print-actions button,
+    .print-actions a {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .totals-box {
+        width: 100%;
+    }
+}

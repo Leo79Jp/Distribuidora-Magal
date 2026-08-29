@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activar Cuenta - Distribuidora Magal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/authStyle.css">
+    <link rel="icon" type="image/png" href="/img/Logo_Magal_circulo_maximo.png">
+</head>
+<body class="auth-body">
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="/img/Logo_Magal_circulo_maximo.png" alt="Logo" class="auth-logo">
+                <h2>Establecer Contraseña</h2>
+                <p>Distribuidora Magal</p>
+            </div>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="alert-error">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/auth/activar/<%= token %>" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Nueva Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-check"></i> Guardar y Acceder
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

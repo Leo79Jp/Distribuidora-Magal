@@ -1,0 +1,125 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/facturas.css">
+<!-- Librería html2pdf.js desde CDN para generar el PDF con un solo clic -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<div class="invoice-wrapper">
+    <!-- Botones de Acción Separados -->
+    <div class="print-actions">
+        <button onclick="window.print()" class="btn-action btn-print">🖨️ Imprimir</button>
+        <button onclick="descargarPDF()" class="btn-action btn-pdf">📥 Descargar PDF</button>
+        <a href="/facturas/historial" class="btn-action btn-history">📋 Ver Historial</a>
+    </div>
+
+    <!-- Contenedor que se exportará a PDF y se imprimirá -->
+    <div class="invoice-print-container" id="invoiceCard">
+        
+        <!-- Cabecera con Logo y Datos de la Factura -->
+        <div class="invoice-header-info">
+            <div style="display: flex; align-items: center; gap: 15px; flex-grow: 1;">
+                <img src="/img/Logo_Magal_circulo_maximo.png" alt="Logo Distribuidora Magal" class="company-logo" onerror="this.style.display='none'">
+                <div>
+                    <h2>DISTRIBUIDORA MAGAL</h2>
+                    <p style="margin: 3px 0 0 0; color: #666; font-size: 12px;">Comprobante de Venta</p>
+                </div>
+            </div>
+            <div class="invoice-meta">
+                <h3 style="margin: 0; color: #007bff;">FACTURA #<%= invoice.id %></h3>
+                <p style="margin: 5px 0 0 0; font-size: 13px; color: #666;">Fecha: <%= new Date(invoice.created_at).toLocaleString('es-AR') %></p>
+            </div>
+        </div>
+
+        <!-- Datos del Cliente -->
+        <div class="client-box">
+            <h4 style="margin: 0 0 8px 0; color: #333; font-size: 15px;">Datos del Cliente:</h4>
+            <p style="margin: 3px 0;"><strong>Razón Social:</strong> <%= invoice.client_name || 'Sin especificar' %></p>
+            <p style="margin: 3px 0;"><strong>CUIT / DNI:</strong> <%= invoice.client_cuit || '-' %></p>
+            <p style="margin: 3px 0;"><strong>Teléfono:</strong> <%= invoice.client_phone || '-' %></p>
+            <p style="margin: 3px 0;"><strong>Dirección:</strong> <%= invoice.client_address || '-' %> (<%= invoice.client_city || '-' %>)</p>
+        </div>
+
+        <!-- Tabla de Ítems -->
+        <table class="invoice-table">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Artículo</th>
+                    <th style="text-align: center;">Cant.</th>
+                    <th style="text-align: right;">Precio Unit.</th>
+                    <th style="text-align: center;">Desc. (%)</th>
+                    <th style="text-align: right;">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% items.forEach(item => { %>
+                    <tr>
+                        <td><%= item.product_code || '-' %></td>
+                        <td><%= item.product_name %></td>
+                        <td style="text-align: center;"><%= item.quantity %></td>
+                        <td style="text-align: right;">$<%= Number(item.unit_price).toLocaleString('es-AR', { minimumFractionDigits: 2 }) %></td>
+                        <td style="text-align: center;"><%= item.discount_item %>%</td>
+                        <td style="text-align: right;"><strong>$<%= Number(item.subtotal).toLocaleString('es-AR', { minimumFractionDigits: 2 }) %></strong></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <!-- Totales Finales -->
+        <div class="totals-container">
+            <div class="totals-box">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span>$<%= Number(invoice.subtotal).toLocaleString('es-AR', { minimumFractionDigits: 2 }) %></span>
+                </div>
+                <div class="total-row">
+                    <span>Descuento (<%= invoice.discount_percentage %>%):</span>
+                    <span>-$<%= Number(invoice.discount_amount).toLocaleString('es-AR', { minimumFractionDigits: 2 }) %></span>
+                </div>
+                <div class="total-row">
+                    <span>Base Imponible:</span>
+                    <span>$<%= Number(invoice.tax_base).toLocaleString('es-AR', { minimumFractionDigits: 2 }) %></span>
+                </div>
+                <div class="total-row final">
+                    <span>TOTAL:</span>
+                    <span>$<%= Number(invoice.total).toLocaleString('es-AR', { minimumFractionDigits: 2 }) %></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function descargarPDF() {
+    const elemento = document.getElementById('invoiceCard');
+    
+    // Opciones reforzadas para evitar cortes de altura
+    const opciones = {
+        margin:       [8, 8, 8, 8],
+        filename:     'Factura_<%= invoice.id %>.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { 
+            scale: 2, 
+            useCORS: true,
+            letterRendering: true,
+            scrollY: 0,
+            // Forzamos el alto y ancho automático para que no recorte nada
+            windowWidth: document.documentElement.offsetWidth
+        },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    // Truco: Aseguramos que temporalmente no haya cortes visuales ni posiciones absolutas
+    const originalPosition = elemento.style.position;
+    const originalMaxHeight = elemento.style.maxHeight;
+    
+    elemento.style.position = 'relative';
+    elemento.style.maxHeight = 'none';
+
+    html2pdf().from(elemento).set(opciones).save().then(() => {
+        // Restauramos los estilos originales al terminar
+        elemento.style.position = originalPosition;
+        elemento.style.maxHeight = originalMaxHeight;
+    });
+}
+</script>
+<%- include('../partials/footer') %>

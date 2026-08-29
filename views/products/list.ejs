@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/list.css">
+
+<div class="invoice-wrapper">
+    <div class="productos-header-container">
+        <div class="productos-titulo-box">
+            <h1>Catálogo de Productos</h1>
+            <p>Lista sábana de artículos consolidados en el sistema.</p>
+        </div>
+        
+        <!-- Botón Importar (Visible solo en PC a la derecha) -->
+        <div class="productos-import-box desktop-import">
+            <a href="/productos/importar" class="btn-action btn-importar" title="Importar Excel">
+                <span class="btn-icono">📥</span>
+                <span class="btn-texto">Importar Excel</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Barra de búsqueda rápida -->
+    <form action="/productos" method="GET" class="productos-search-form">
+        <input type="text" name="search" value="<%= typeof search !== 'undefined' ? search : '' %>" placeholder="Buscar por código, artículo o marca..." class="productos-input">
+                <!-- Botón Buscar -->
+        <button type="submit" class="btn-action btn-buscar" title="Buscar">
+            <span class="btn-icono">🔍</span>
+            <span class="btn-texto">Buscar</span>
+        </button>
+        <!-- Botón Importar (Visible solo en Celular, al lado del buscador en formato ícono) -->
+        <a href="/productos/importar" class="btn-action btn-importar mobile-import-inline" title="Importar Excel">
+            <span class="btn-icono">📥</span>
+            <span class="btn-texto">Importar Excel</span>
+        </a>
+
+
+
+        <!-- Botón Limpiar -->
+        <% if (typeof search !== 'undefined' && search) { %>
+            <a href="/productos" class="btn-action btn-limpiar" title="Limpiar">
+                <span class="btn-icono">❌</span>
+                <span class="btn-texto">Limpiar</span>
+            </a>
+        <% } %>
+    </form>
+
+    <div class="invoice-card">
+        <div style="width: 100%; overflow-x: auto;">
+            <table class="invoice-table" style="width: 100%; min-width: 800px; border-collapse: collapse; table-layout: fixed;">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Código</th>
+                        <th style="width: 49%;">Artículo / Descripción</th>
+                        <th style="width: 18%;">Marca</th>
+                        <th style="width: 6%;">Hoja</th>
+                        <th style="width: 15%; text-align: right;">Precio ($)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (products.length === 0) { %>
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #888; padding: 30px;">
+                                No hay productos cargados todavía. Haz clic en <strong>"Importar Excel"</strong> para subir tu lista.
+                            </td>
+                        </tr>
+                    <% } else { %>
+                        <% products.forEach(prod => { %>
+                            <tr>
+                                <td style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><code><%= prod.product_code || '-' %></code></td>
+                                <td style="word-break: break-word;"><strong><%= prod.product_name %></strong></td>
+                                <td style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #555;"><%= prod.brand || '-' %></td>
+                                <td style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span style="background: #e9ecef; padding: 3px 8px; border-radius: 4px; font-size: 12px;"><%= prod.category || '-' %></span></td>
+                                <td style="text-align: right; color: #28a745; font-weight: bold; white-space: nowrap;">
+                                    $<%= Number(prod.price || 0).toLocaleString('es-AR', { minimumFractionDigits: 2 }) %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,163 @@
+/* ==========================================
+   ESTILOS GENERALES (PC / ESCRITORIO)
+   ========================================== */
+.invoice-wrapper {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.productos-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.productos-titulo-box h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.productos-titulo-box p {
+    color: #666;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Barra de búsqueda */
+.productos-search-form {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.productos-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Tarjeta y Tabla */
+.invoice-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    border: 1px solid #eaeaea;
+    box-sizing: border-box;
+}
+
+.invoice-table th {
+    background: #f8f9fa;
+    color: #333;
+    padding: 10px;
+    border-bottom: 2px solid #dee2e6;
+    font-size: 14px;
+    text-align: left;
+}
+
+.invoice-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+/* Botones generales */
+.btn-action {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.btn-action:hover {
+    opacity: 0.9;
+}
+
+.btn-importar { background: #28a745; }
+.btn-buscar { background: #007bff; }
+.btn-limpiar { background: #6c757d; }
+
+/* Clases de control para PC / Celular */
+.desktop-import { display: block; }
+.mobile-import-inline { display: none; }
+
+
+/* ==========================================
+   DISEÑO RESPONSIVO PARA CELULARES
+   ========================================== */
+@media (max-width: 768px) {
+    .invoice-wrapper {
+        padding: 0 4px !important; /* Se pega más a los bordes de la pantalla */
+        margin: 10px auto;
+    }
+
+    .productos-header-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .productos-titulo-box h1 {
+        font-size: 22px;
+    }
+
+    .productos-titulo-box p {
+        font-size: 13px;
+    }
+
+    /* Ocultamos el botón de importar grande de la derecha en PC */
+    .desktop-import {
+        display: none !important;
+    }
+
+    /* Mostramos el botón de importar compacto para que quede al lado del buscador */
+    .mobile-import-inline {
+        display: inline-flex !important;
+        padding: 8px 12px;
+    }
+
+    .productos-search-form {
+        gap: 6px;
+    }
+
+    .productos-input {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    /* Los botones pasan a mostrar solo el ícono/emoji para ahorrar espacio */
+    .btn-action {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .btn-texto {
+        display: none; /* Oculta el texto del botón y deja solo el ícono */
+    }
+
+    .invoice-card {
+        padding: 10px 6px !important; /* Achica márgenes internos de la tarjeta en celu */
+    }
+}

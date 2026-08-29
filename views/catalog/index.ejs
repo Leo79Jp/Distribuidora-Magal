@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Distribuidora Magal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/catalog.css">
+    <link rel="stylesheet" href="/css/header.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE ACCESO CON CONTRASEÑA -->
+    <div id="login-modal" class="login-container" style="display: none;">
+        <div class="login-box">
+            <h2>Catálogo Magal</h2>
+            <p style="font-size: 13px; color: #666; margin-top: 5px;">Ingresa la contraseña para ver el catálogo</p>
+            <input type="password" id="pass-ingreso" placeholder="Contraseña..." required>
+            <button onclick="verificarPassword()">Ingresar</button>
+        </div>
+    </div>
+<header>
+    <nav class="nav-header">
+        <!-- Botón Hamburguesa (Solo aparece en celular) -->
+        <button id="btn-hamburguesa" class="btn-menu-mobile">☰</button>
+
+        <!-- Título -->
+        <h1>Catálogo Magal</h1>
+        
+        <!-- Buscador y controles (En PC se ponen en fila junto con todo lo demás) -->
+        <div class="buscador-container" id="menu-desplegable">
+            <input type="text" id="buscador" placeholder="🔍 Buscar producto...">
+            
+            <!-- NUEVOS BOTONES DE DESCARGA (Excel y PDF) -->
+            <div class="botones-descarga-wrapper">
+                <a href="/catalogo/excel" id="btn-descargar-excel" class="btn-descarga btn-excel" title="Descargar Excel" download>
+                    <i class="fa fa-file-excel"></i> Excel
+                </a>
+                <a href="/catalogo/pdf" id="btn-descargar-pdf" class="btn-descarga btn-pdf" title="Descargar PDF" download>
+                    <i class="fa fa-file-pdf"></i> PDF
+                </a>
+            </div>
+
+            <div class="controles-wrapper">
+                <!-- Select Categoría PC -->
+                <select id="filtro-categoria" class="select-categoria-pc">
+                    <option value="">Todas las Hojas</option>
+                </select>
+
+                <!-- Select Categoría Móvil -->
+                <div class="select-categoria-movil">
+                    <button id="btn-filtro-movil" title="Filtrar"><i class="fa fa-filter"></i></button>
+                    <select id="filtro-categoria-touch" onchange="sincronizarFiltroMovil(this.value)">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+
+                <!-- Botón Limpiar -->
+                <button id="btn-limpiar" title="Limpiar">&#8635;</button>
+                
+                <!-- Botón Vista Grid/Lista -->
+                <button id="btn-vista" onclick="toggleVista()" class="btn-toggle" title="Cambiar vista">
+                    <svg id="icon-grid" viewBox="0 0 24 24" width="20" height="20" fill="white" style="display: none;">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <svg id="icon-list" viewBox="0 0 24 24" width="20" height="20" fill="white">
+                        <rect x="3" y="4" width="18" height="4"></rect>
+                        <rect x="3" y="10" width="18" height="4"></rect>
+                        <rect x="3" y="16" width="18" height="4"></rect>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Botón Salir en Móvil (dentro del menú desplegable) -->
+            <button class="btn-salir btn-salir-movil" onclick="cerrarSesionCatalogo()">Salir</button>
+        </div>
+
+        <!-- Botón Salir en PC (Fuera del contenedor desplegable para que se quede en la línea principal) -->
+        <button class="btn-salir btn-salir-pc" onclick="cerrarSesionCatalogo()">Salir</button>
+    </nav>
+</header>
+
+    <main>
+        <div id="catalogo" class="vista-cuadricula">Cargando catálogo...</div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Catálogo Magal. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- MODAL DE DETALLE -->
+    <div id="modal-detalle" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:2000; justify-content:center; align-items:center;">
+        <div style="background:white; padding:20px; border-radius:10px; width:90%; max-width:400px; text-align:center; position:relative;">
+            <span onclick="cerrarModal()" style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:24px;">&times;</span>
+            <img id="modal-img" src="" style="width:100%; max-height:220px; object-fit:contain; margin-bottom:15px;">
+            <div id="modal-codigo" style="margin:5px 0;"></div>
+            <div id="modal-desc" style="margin:5px 0; font-weight:600;"></div>
+            <div id="modal-precio" style="margin:5px 0; font-weight:bold; color:green;"></div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE CONTROL -->
+    <script>
+   // Variable global que iniciará con lo que responda el servidor
+        window.MOSTRAR_PRECIOS = true; 
+
+        // Función para consultar la configuración antes de cargar el catálogo
+        async function inicializarCatalogo() {
+            try {
+                const res = await fetch('/catalogo/api/config-precios');
+                const data = await res.json();
+                window.MOSTRAR_PRECIOS = data.mostrarPrecios;
+            } catch (e) {
+                console.error("No se pudo obtener la configuración de precios", e);
+            }
+
+            // Continuamos con tu lógica de acceso y carga
+            if (localStorage.getItem('magal_acceso_catalogo') !== 'true') {
+                document.getElementById('login-modal').style.display = 'flex';
+            } else {
+                cargarCatalogo();
+            }
+        }
+
+        // Ejecutamos la inicialización al abrir la página
+        inicializarCatalogo();
+
+        if (localStorage.getItem('magal_acceso_catalogo') !== 'true') {
+            document.getElementById('login-modal').style.display = 'flex';
+        } else {
+            cargarCatalogo();
+        }
+
+        async function verificarPassword() {
+            const pass = document.getElementById('pass-ingreso').value;
+            try {
+                const res = await fetch('/catalogo/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: pass })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    localStorage.setItem('magal_acceso_catalogo', 'true');
+                    document.getElementById('login-modal').style.display = 'none';
+                    cargarCatalogo();
+                } else {
+                    alert("Contraseña incorrecta");
+                }
+            } catch (err) {
+                alert("Error de conexión con el servidor");
+            }
+        }
+
+        function cerrarSesionCatalogo() {
+            localStorage.removeItem('magal_acceso_catalogo');
+            location.reload();
+        }
+
+        let productosGlobales = [];
+        let vistaActual = 'cuadricula';
+
+        function toggleVista() {
+            const catalogoDiv = document.getElementById('catalogo');
+            const iconGrid = document.getElementById('icon-grid');
+            const iconList = document.getElementById('icon-list');
+
+            if (vistaActual === 'lista') {
+                vistaActual = 'cuadricula';
+                catalogoDiv.className = 'vista-cuadricula';
+                iconGrid.style.display = 'none';
+                iconList.style.display = 'inline-block';
+            } else {
+                vistaActual = 'lista';
+                catalogoDiv.className = 'vista-lista';
+                iconGrid.style.display = 'inline-block';
+                iconList.style.display = 'none';
+            }
+            renderizarProductos(productosFiltradosActuales || productosGlobales);
+        }
+
+        async function cargarCatalogo() {
+            try {
+                const res = await fetch('/catalogo/api/productos');
+                const productos = await res.json();
+                
+                if (Array.isArray(productos)) {
+                    productosGlobales = productos.filter(p => p && p.Codigo != null);
+                    llenarFiltroCategorias(productosGlobales);
+                    renderizarProductos(productosGlobales);
+                } else {
+                    document.getElementById('catalogo').innerHTML = "No se pudieron cargar los productos.";
+                }
+            } catch (err) {
+                document.getElementById('catalogo').innerHTML = "Error al conectar con la base de datos.";
+            }
+        }
+
+        function llenarFiltroCategorias(lista) {
+            const selectPC = document.getElementById('filtro-categoria');
+            const selectTouch = document.getElementById('filtro-categoria-touch');
+            
+            const categorias = [...new Set(lista.map(p => p.Categoria))].filter(Boolean);
+            categorias.sort((a, b) => String(a).localeCompare(String(b)));
+
+            const opcionesHTML = '<option value="">Todas las Hojas</option>' + 
+                categorias.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+
+            if (selectPC) selectPC.innerHTML = opcionesHTML;
+            if (selectTouch) selectTouch.innerHTML = opcionesHTML;
+        }
+
+        function sincronizarFiltroMovil(val) {
+            document.getElementById('filtro-categoria').value = val;
+            aplicarFiltros();
+        }
+
+        let productosFiltradosActuales = [];
+
+        function renderizarProductos(lista) {
+            productosFiltradosActuales = lista;
+            const contenedor = document.getElementById('catalogo');
+            const imagenPorDefecto = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJDYRRYAO3w3RSWHZJ--bS8dAXT6Eb61Cu6q8RHOJxPQ&s=10';
+
+            // 2. Usamos window.MOSTRAR_PRECIOS en lugar de etiquetas EJS
+            const estiloPrecioColumna = window.MOSTRAR_PRECIOS ? '' : 'display:none;';
+
+            const filasTabla = lista.map(p => {
+                const codigo = p.Codigo || "";
+                const desc = String(p.Descripcion || "").replace(/'/g, "\\'");
+                const precio = Number(p.Precio) || 0;
+                const precioFormateado = `$ ${precio.toFixed(2)}`;
+                const img = (p.ImagenURL && p.ImagenURL.trim() !== '') ? p.ImagenURL.trim() : imagenPorDefecto;
+
+                return `
+                <tr>
+                    <td><strong>${codigo}</strong></td>
+                    <td>${p.Descripcion || ""}</td>
+                    <td style="${estiloPrecioColumna}">${precioFormateado}</td>
+                    <td>
+                        <img src="${img}" class="img-mini" 
+                        onerror="this.src='${imagenPorDefecto}'"
+                        onclick="abrirDetalle('${codigo}', '${desc}', '${precioFormateado}', '${img}')">
+                    </td>
+                </tr>`;
+            });
+
+            const tarjetasGrid = lista.map(p => {
+                const codigo = p.Codigo || "";
+                const desc = String(p.Descripcion || "").replace(/'/g, "\\'");
+                const precio = Number(p.Precio) || 0;
+                const precioFormateado = `$ ${precio.toFixed(2)}`;
+                
+                let rawImg = p.ImagenURL || "";
+                if (rawImg && !rawImg.startsWith('/') && !rawImg.startsWith('http')) {
+                    rawImg = '/' + rawImg;
+                }
+                const img = (rawImg.trim() !== '') ? rawImg.trim() : imagenPorDefecto;
+
+                const htmlPrecio = window.MOSTRAR_PRECIOS 
+                    ? `<div class="precio-card" style="font-weight: bold; color: green; margin-top: 4px;">${precioFormateado}</div>` 
+                    : '';
+
+                return `
+                    <div class="tarjeta-producto" onclick="abrirDetalle('${codigo}', '${desc}', '${precioFormateado}', '${img}')">
+                        <img src="${img}" onerror="this.src='${imagenPorDefecto}'">
+                        <div class="codigo-card">${codigo}</div>
+                        <div class="desc-card">${p.Descripcion || ""}</div>
+                        ${htmlPrecio}
+                    </div>`;
+            });
+
+            const mensajeVacio = '<tr><td colspan="4" style="text-align:center; padding: 20px; color:#888;">No se encontraron productos</td></tr>';
+            const mensajeVacioGrid = '<div style="grid-column: 1 / -1; text-align:center; padding: 20px; color:#888;">No se encontraron productos</div>';
+
+            const estiloThPrecio = window.MOSTRAR_PRECIOS ? '' : 'display:none;';
+
+            contenedor.innerHTML = `
+                <table class="tabla-productos">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Descripción</th>
+                            <th style="${estiloThPrecio}">Precio</th>
+                            <th style="text-align: center;">Imagen</th>
+                        </tr>
+                    </thead>
+                    <tbody>${filasTabla.length > 0 ? filasTabla.join('') : mensajeVacio}</tbody>
+                </table>
+
+                <div class="contenedor-cuadricula">
+                    ${tarjetasGrid.length > 0 ? tarjetasGrid.join('') : mensajeVacioGrid}
+                </div>
+            `;
+        }
+
+        function aplicarFiltros() {
+            const termino = document.getElementById('buscador').value.toLowerCase().trim();
+            const categoria = document.getElementById('filtro-categoria').value.toLowerCase().trim();
+
+            const filtrados = productosGlobales.filter(p => {
+                const codigo = String(p.Codigo || '').toLowerCase();
+                const desc = String(p.Descripcion || '').toLowerCase();
+                const catProd = String(p.Categoria || '').toLowerCase().trim();
+
+                const coincideTexto = codigo.includes(termino) || desc.includes(termino);
+                const coincideCat = categoria === "" || catProd === categoria;
+
+                return coincideTexto && coincideCat;
+            });
+
+            renderizarProductos(filtrados);
+        }
+
+        document.getElementById('buscador').addEventListener('input', aplicarFiltros);
+        document.getElementById('filtro-categoria').addEventListener('change', aplicarFiltros);
+        document.getElementById('btn-limpiar').addEventListener('click', () => {
+            document.getElementById('buscador').value = '';
+            document.getElementById('filtro-categoria').value = '';
+            document.getElementById('filtro-categoria-touch').value = '';
+            renderizarProductos(productosGlobales);
+        });
+
+        window.abrirDetalle = function(codigo, desc, precio, url) {
+            document.getElementById('modal-img').src = url;
+            document.getElementById('modal-codigo').innerHTML = `<strong>Código:</strong> ${codigo}`;
+            document.getElementById('modal-desc').innerHTML = desc;
+            
+            const divPrecio = document.getElementById('modal-precio');
+            // 3. Usamos la variable global aquí también sin romper EJS
+            if (window.MOSTRAR_PRECIOS) {
+                divPrecio.innerHTML = precio;
+                divPrecio.style.display = 'block';
+            } else {
+                divPrecio.innerHTML = '';
+                divPrecio.style.display = 'none';
+            }
+
+            document.getElementById('modal-detalle').style.display = 'flex';
+        };
+
+        window.cerrarModal = function() {
+            document.getElementById('modal-detalle').style.display = 'none';
+        };
+    </script>
+<script>
+    const btnHamburguesa = document.getElementById('btn-hamburguesa');
+    const menuDesplegable = document.getElementById('menu-desplegable');
+
+    btnHamburguesa.addEventListener('click', () => {
+        menuDesplegable.classList.toggle('activo');
+    });
+</script>
+</body>
+</html>

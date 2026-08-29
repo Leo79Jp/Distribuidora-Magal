@@ -1,0 +1,238 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/facturas.css">
+
+<div class="invoice-wrapper">
+    <h1>Nueva Factura / Comprobante</h1>
+    <p>Genera un comprobante seleccionando el cliente y agregando el detalle de artículos.</p>
+
+    <% if (error) { %>
+        <div style="background: #f8f9da; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #f5c6cb;"><%= error %></div>
+    <% } %>
+
+    <div class="invoice-card">
+        <form action="/facturas/nueva" method="POST" id="invoiceForm">
+            
+            <!-- Selección de Cliente -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #444;">Cliente:</label>
+                <select name="client_id" required style="width: 100%; max-width: 400px; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; box-sizing: border-box;">
+                    <option value="">-- Seleccione un cliente --</option>
+                    <% clients.forEach(client => { %>
+                        <option value="<%= client.id %>"><%= client.name %> <% if(client.cuit) { %> (CUIT: <%= client.cuit %>) <% } %></option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eaeaea;">
+
+            <h3>Detalle de Artículos</h3>
+<table class="invoice-table">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Artículo / Descripción</th>
+            <th>Unidades</th>
+            <th>Precio Unit.</th>
+            <th>Desc. (%)</th>
+            <th>Total</th>
+            <th style="text-align: center;">Acción</th>
+        </tr>
+    </thead>
+    <tbody id="itemsBody">
+        <tr>
+            <td><input type="text" name="items[0][product_code]" placeholder="Código" required onblur="formatearCodigo(this); buscarProducto(this)" onkeydown="evitarEnter(event, this)"></td>
+            <td><input type="text" name="items[0][product_name]" placeholder="Nombre del artículo" class="input-name" required onblur="formatearDescripcion(this)"></td>
+            <td><input type="number" name="items[0][quantity]" value="1" min="1" class="qty" required oninput="calculateTotals()"></td>
+            <td><input type="number" name="items[0][unit_price]" step="0.01" value="0.00" class="price input-price" required oninput="calculateTotals()"></td>
+            <td><input type="number" name="items[0][discount_item]" step="0.01" value="0.00" min="0" max="100" class="item-disc" oninput="calculateTotals()"></td>
+            <!-- AQUÍ EL CAMBIO: Quitamos el fondo gris fijo y aseguramos que el input ocupe toda la celda -->
+            <td><input type="text" class="item-total" readonly value="0.00"></td>
+            <td style="text-align: center;"><button type="button" class="btn-remove" onclick="removeRow(this)">X</button></td>
+        </tr>
+    </tbody>
+</table>
+
+            <button type="button" class="btn-add-item" onclick="addRow()">+ Agregar Ítem</button>
+
+            <!-- Bloque de Totales Globales -->
+            <div class="totals-container">
+                <div class="totals-box">
+                    <div class="total-row">
+                        <span>Subtotal:</span> 
+                        <span id="lblSubtotal">0.00</span>
+                    </div>
+                    <input type="hidden" name="subtotal" id="inputSubtotal">
+
+                    <!-- <div class="total-row" style="align-items: center;">
+                        <span>Desc. Global (%):</span> 
+                        <input type="number" name="discount_percentage" id="globalDiscountPct" value="0.00" step="0.01" min="0" max="100" oninput="calculateTotals()">
+                    </div> -->
+                    <div class="total-row" style="align-items: center;">
+                        <span>Desc. Global (%):</span> 
+                        <input type="number" name="discount_percentage" id="globalDiscountPct" value="<%= defaultDiscount !== undefined ? defaultDiscount : 0 %>" step="0.01" min="0" max="100" oninput="calculateTotals()" onchange="guardarDescuentoSesion(this)">
+                    </div>
+
+                    <div class="total-row">
+                        <span>Monto Descuento:</span> 
+                        <span id="lblDiscountAmount">0.00</span>
+                    </div>
+                    <input type="hidden" name="discount_amount" id="inputDiscountAmount">
+
+                    <div class="total-row">
+                        <span>Base Imponible:</span> 
+                        <span id="lblTaxBase">0.00</span>
+                    </div>
+                    <input type="hidden" name="tax_base" id="inputTaxBase">
+
+                    <div class="total-row final">
+                        <span>TOTAL:</span> 
+                        <span id="lblTotal">0.00</span>
+                    </div>
+                    <input type="hidden" name="total" id="inputTotal">
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="submit" class="btn-submit-invoice">Emitir y Guardar Comprobante</button>
+                <a href="/facturas/historial" style="background: #6c757d; color: white; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-block; line-height: 24px;">Ver Historial</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let rowIndex = 0;
+
+function addRow() {
+        rowIndex++;
+        const tbody = document.getElementById('itemsBody');
+        const newRow = document.createElement('tr');
+        
+        newRow.innerHTML = `
+            <td><input type="text" name="items[${rowIndex}][product_code]" placeholder="Código" required onblur="formatearCodigo(this); buscarProducto(this)" onkeydown="evitarEnter(event, this)"></td>
+            <td><input type="text" name="items[${rowIndex}][product_name]" placeholder="Nombre del artículo" class="input-name" required onblur="formatearDescripcion(this)"></td>
+            <td><input type="number" name="items[${rowIndex}][quantity]" value="1" min="1" class="qty" required oninput="calculateTotals()"></td>
+            <td><input type="number" name="items[${rowIndex}][unit_price]" step="0.01" value="0.00" class="price input-price" required oninput="calculateTotals()"></td>
+            <td><input type="number" name="items[${rowIndex}][discount_item]" step="0.01" value="0.00" min="0" max="100" class="item-disc" oninput="calculateTotals()"></td>
+            <td><input type="text" class="item-total" readonly value="0.00" style="background: #f1f1f1;"></td>
+            <td style="text-align: center;"><button type="button" class="btn-remove" onclick="removeRow(this)">X</button></td>
+        `;
+        tbody.appendChild(newRow);
+    }
+
+    function removeRow(button) {
+        const row = button.closest('tr');
+        if (document.querySelectorAll('#itemsBody tr').length > 1) {
+            row.remove();
+            calculateTotals();
+        } else {
+            alert("La factura debe tener al menos un ítem.");
+        }
+    }
+
+    async function buscarProducto(inputElement) {
+        const code = inputElement.value.trim();
+        if (!code) return;
+
+        const row = inputElement.closest('tr');
+        const nameInput = row.querySelector('.input-name');
+        const priceInput = row.querySelector('.input-price');
+
+        try {
+            const response = await fetch(`/facturas/api/producto/${encodeURIComponent(code)}`);
+            const data = await response.json();
+
+            if (data.success) {
+                nameInput.value = data.product.product_name;
+                priceInput.value = data.product.price;
+                calculateTotals();
+            } else {
+                console.log('Código no encontrado automáticamente.');
+            }
+        } catch (error) {
+            console.error('Error al consultar el producto:', error);
+        }
+    }
+
+    function calculateTotals() {
+        const rows = document.querySelectorAll('#itemsBody tr');
+        let subtotalGeneral = 0;
+
+        rows.forEach(row => {
+            const qty = parseFloat(row.querySelector('.qty').value) || 0;
+            const price = parseFloat(row.querySelector('.price').value) || 0;
+            const itemDiscPct = parseFloat(row.querySelector('.item-disc').value) || 0;
+
+            let lineGross = qty * price;
+            let lineDiscount = lineGross * (itemDiscPct / 100);
+            let lineTotal = lineGross - lineDiscount;
+
+            row.querySelector('.item-total').value = lineTotal.toFixed(2);
+            subtotalGeneral += lineTotal;
+        });
+
+        const globalDiscPct = parseFloat(document.getElementById('globalDiscountPct').value) || 0;
+        const discountAmount = subtotalGeneral * (globalDiscPct / 100);
+        const taxBase = subtotalGeneral - discountAmount;
+        const totalFinal = taxBase; 
+
+        document.getElementById('lblSubtotal').innerText = subtotalGeneral.toFixed(2);
+        document.getElementById('inputSubtotal').value = subtotalGeneral.toFixed(2);
+
+        document.getElementById('lblDiscountAmount').innerText = discountAmount.toFixed(2);
+        document.getElementById('inputDiscountAmount').value = discountAmount.toFixed(2);
+
+        document.getElementById('lblTaxBase').innerText = taxBase.toFixed(2);
+        document.getElementById('inputTaxBase').value = taxBase.toFixed(2);
+
+        document.getElementById('lblTotal').innerText = totalFinal.toFixed(2);
+        document.getElementById('inputTotal').value = totalFinal.toFixed(2);
+    }
+
+    function evitarEnter(event, inputElement) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            buscarProducto(inputElement);
+            const row = inputElement.closest('tr');
+            const qtyInput = row.querySelector('.qty');
+            if (qtyInput) qtyInput.focus();
+        }
+    }
+    // Pasa las letras del código a mayúsculas y deja números/signos intactos (ej: v-1 -> V-1)
+    function formatearCodigo(input) {
+        let valor = input.value.trim();
+        if (!valor) return;
+        input.value = valor.toUpperCase();
+    }
+
+    // Pone la primera letra en mayúscula y el resto como venga
+    function formatearDescripcion(input) {
+        let valor = input.value.trim();
+        if (!valor) return;
+        valor = valor.replace(/\s+/g, ' ');
+        input.value = valor.charAt(0).toUpperCase() + valor.slice(1);
+    }
+async function guardarDescuentoSesion(input) {
+        console.log("¡La función guardarDescuentoSesion se activó!"); // <-- Esto tiene que salir sí o sí en la consola
+        
+        const valor = input.value;
+        console.log("Valor capturado:", valor);
+        
+        try {
+            const response = await fetch('/facturas/api/actualizar-descuento', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ discount_percentage: valor })
+            });
+            
+            const data = await response.json();
+            console.log("Respuesta del servidor:", data);
+        } catch (error) {
+            console.error('Error al guardar el descuento:', error);
+        }
+    }
+</script>
+
+<%- include('../partials/footer') %>

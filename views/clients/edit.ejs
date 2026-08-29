@@ -1,0 +1,160 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/clients.css">
+
+<div class="clients-wrapper">
+    <h1>Editar Cliente</h1>
+    <p>Modifica los datos del cliente seleccionado.</p>
+
+    <% if (error) { %>
+        <div class="alert-error"><%= error %></div>
+    <% } %>
+
+    <div class="client-form-card">
+        <form action="/clientes/edit/<%= client.id %>" method="POST">
+            <!-- <div class="form-grid">
+                <div class="form-group">
+                    <label>Nombre / Razón Social:</label>
+                    <input type="text" name="name" value="<%= client.name %>" required>
+                </div>
+                <div class="form-group">
+                    <label>CUIT / DNI:</label>
+                    <input type="text" name="cuit" value="<%= client.cuit || '' %>">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono:</label>
+                    <input type="text" name="phone" value="<%= client.phone || '' %>">
+                </div>
+                <div class="form-group">
+                    <label>Dirección (Calle / Número):</label>
+                    <input type="text" name="address" value="<%= client.address || '' %>">
+                </div>
+                <div class="form-group">
+                    <label>Ciudad:</label>
+                    <input type="text" name="city" value="<%= client.city || '' %>">
+                </div>
+            </div> -->
+<div class="form-grid">
+    <div class="form-group">
+        <label>Nombre / Razón Social:</label>
+        <input type="text" name="name" value="<%= client.name %>" required onblur="capitalizarNombre(this)">
+    </div>
+
+    <div class="form-group">
+        <label>CUIT / DNI:</label>
+        <input type="text" name="cuit" id="cuitInput" value="<%= client.cuit || '' %>" onblur="formatearDocumento(this)">
+    </div>
+
+    <div class="form-group">
+        <label>Teléfono:</label>
+        <input type="text" name="phone" value="<%= client.phone || '' %>" onblur="formatearTelefono(this)">
+    </div>
+
+    <div class="form-group">
+        <label>Dirección (Calle / Número):</label>
+        <input type="text" name="address" value="<%= client.address || '' %>" onblur="formatearDireccion(this)">
+    </div>
+
+    <div class="form-group">
+        <label>Ciudad:</label>
+        <input type="text" name="city" value="<%= client.city || '' %>" onblur="capitalizarCiudad(this)">
+    </div>
+</div>
+            <!-- En tu formulario de edición -->
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <!-- Botón Guardar -->
+                <button type="submit" style="background: var(--primary); color: white; padding: 12px 20px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; flex: 1; transition: 0.3s;">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
+                </button>
+                
+                <!-- Botón Cancelar -->
+                <a href="/clientes" style="background: #6c757d; color: white; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; text-align: center; flex: 1; transition: 0.3s;">
+                    <i class="fa-solid fa-xmark"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+<script>    
+function capitalizarNombre(input) {
+    let valor = input.value.trim();
+    
+    if (!valor) return;
+    
+    // 1. Limpiamos espacios dobles
+    valor = valor.replace(/\s+/g, ' ');
+    
+    // 2. Capitalizamos cada palabra
+    let palabrasFormateadas = valor.split(' ').map(palabra => {
+        // Si la palabra son puras letras o una sigla corta, la capitalizamos.
+        // Opcional: si quieres que las siglas queden en mayúscula (ej: SRL, SA), podemos agregarlo, 
+        // pero con una capitalización estándar queda excelente:
+        return palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase();
+    });
+    
+    input.value = palabrasFormateadas.join(' ');
+}
+function formatearDocumento(input) {
+    // 1. Limpiamos y dejamos solo los números
+    let valor = input.value.replace(/\D/g, '');
+    
+    // 2. SOLO si tiene exactamente 11 dígitos, aplicamos el formato de CUIT (XX-XXXXXXXX-X)
+    if (valor.length === 11) {
+        input.value = valor.substring(0, 2) + '-' + valor.substring(2, 10) + '-' + valor.substring(10, 11);
+    } 
+    // 3. Para cualquier otra cantidad (DNI de 7 u 8 dígitos, etc.), se queda limpio sin guiones
+    else {
+        input.value = valor; 
+    }
+}
+function formatearTelefono(input) {
+    let val = input.value.replace(/\D/g, ''); // Solo números
+    
+    // Si tiene 10 dígitos (ej: característica de 4 + 6 de número, o 3 + 7)
+    // Ejemplo genérico: XXXXXXXXXX -> XXXX-XXXXXX o similar.
+    // Pero para evitar errores con las distintas característica de Argentina (CABA 11, interior 4 dígitos, etc.),
+    // lo más seguro es dejarlo limpio o aplicar un formato básico si pasa de 8 dígitos:
+    
+    if (val.length >= 10) {
+        // Ejemplo si es un número largo (Celular o fijo con característica)
+        // Podés dejarlo tal cual o limpiarlo. Lo ideal en Argentina es dejarlo limpio sin guiones 
+        // en el teléfono para evitar que el guion caiga en el lugar incorrecto según la ciudad.
+        input.value = val;
+    } else {
+        input.value = val;
+    }
+}
+function formatearDireccion(input) {
+    let valor = input.value.trim();
+    
+    if (!valor) return;
+    
+    // 1. Reemplazamos espacios dobles por uno solo
+    valor = valor.replace(/\s+/g, ' ');
+    
+    // 2. Separamos por palabras, capitalizamos cada una y volvemos a unir
+    let palabrasFormateadas = valor.split(' ').map(palabra => {
+        // Si la palabra es un número exacto (ej: la altura "123"), la dejamos como está
+        if (!isNaN(palabra)) {
+            return palabra;
+        }
+        // De lo contrario, ponemos la primera letra en mayúscula y el resto en minúscula
+        return palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase();
+    });
+    
+    input.value = palabrasFormateadas.join(' ');
+}
+function capitalizarCiudad(input) {
+    let valor = input.value.trim();
+    
+    if (!valor) return;
+    
+    // Pone en mayúscula la primera letra de cada palabra y el resto en minúscula
+    input.value = valor
+        .toLowerCase()
+        .split(' ')
+        .map(palabra => palabra.charAt(0).toUpperCase() + palabra.slice(1))
+        .join(' ');
+}
+</script>
+
+<%- include('../partials/footer') %>

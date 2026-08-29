@@ -3,7 +3,7 @@ const { Pool } = require('pg');
 const config = process.env.DATABASE_URL 
     ? {
         connectionString: process.env.DATABASE_URL,
-        ssl: { rejectUnauthorized: false } // Obligatorio para Render en producción
+        ssl: { rejectUnauthorized: false }
       }
     : {
         user: process.env.DB_USER,
@@ -21,4 +21,5 @@ pool.on('connect', () => {
 
 module.exports = {
     query: (text, params) => pool.query(text, params),
+    pool // <-- Añadimos esto para el almacenamiento de sesiones
 };

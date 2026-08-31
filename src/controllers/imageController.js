@@ -60,9 +60,10 @@ exports.getAdminImagesView = async (req, res) => {
 // 1.1 Procesar el cambio del switch de precios y guardarlo en la BD
 exports.postTogglePrecios = async (req, res) => {
     try {
-        const mostrarPrecios = req.body.mostrarPrecios === 'on';
+        // Evaluamos de forma segura si viene marcado de cualquier forma posible
+        const mostrarPrecios = req.body.mostrarPrecios === 'on' || req.body.mostrarPrecios === 'true' || req.body.mostrarPrecios === '1';
 
-        // Actualizamos en la base de datos
+        // Actualizamos en la base de datos de manera explícita con un booleano (true/false)
         await db.query('UPDATE settings SET show_prices = $1 WHERE id = 1', [mostrarPrecios]);
 
         res.render('products/admin-images', { 
@@ -77,7 +78,7 @@ exports.postTogglePrecios = async (req, res) => {
             user: req.session.user, 
             message: null, 
             error: 'Error al actualizar la configuración.',
-            mostrarPrecios: true 
+            mostrarPrecios: false 
         });
     }
 };

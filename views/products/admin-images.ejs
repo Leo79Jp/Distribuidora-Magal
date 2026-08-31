@@ -53,7 +53,8 @@
         
         <form action="/products/admin/config-precios" method="POST" style="margin-top: 15px;">
             <div style="display: flex; align-items: center; gap: 10px;">
-                <input type="checkbox" id="mostrarPrecios" name="mostrarPrecios" <%= mostrarPrecios ? 'checked' : '' %> onchange="this.form.submit()" style="width: 20px; height: 20px; cursor: pointer;">
+                <!-- <input type="checkbox" id="mostrarPrecios" name="mostrarPrecios" <%= mostrarPrecios ? 'checked' : '' %> onchange="this.form.submit()" style="width: 20px; height: 20px; cursor: pointer;"> -->
+                <input type="checkbox" id="mostrarPrecios" name="mostrarPrecios" value="true" <%= mostrarPrecios ? 'checked' : '' %> onchange="this.form.submit()" style="width: 20px; height: 20px; cursor: pointer;">
                 <label for="mostrarPrecios" style="font-weight: 600; cursor: pointer; color: #333; font-size: 14px;">
                     Mostrar precios a los clientes en el catálogo público
                 </label>

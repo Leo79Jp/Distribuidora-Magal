@@ -14,11 +14,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Añade esto antes de la sesión
+app.set('trust proxy', 1); 
+
 // 4. CONFIGURACIÓN DE SESIÓN (Actualizada para PostgreSQL)
 app.use(session({
     store: new pgSession({
-        pool: db.pool, // Usa el pool exportado desde db.js
-        tableName: 'session' // Tabla que guardará las sesiones de forma automática
+        pool: db.pool,
+        tableName: 'session'
     }),
     secret: process.env.SESSION_SECRET || 'clave_secreta_temporal',
     resave: false,

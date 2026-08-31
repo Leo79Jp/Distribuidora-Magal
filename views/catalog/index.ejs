@@ -105,28 +105,30 @@
     <!-- SCRIPT DE CONTROL -->
     <script>
    // Variable global que iniciará con lo que responda el servidor
-        window.MOSTRAR_PRECIOS = true; 
+// Variable global inicial
+    window.MOSTRAR_PRECIOS = true; 
 
-        // Función para consultar la configuración antes de cargar el catálogo
-        async function inicializarCatalogo() {
-            try {
-                const res = await fetch('/catalogo/api/config-precios');
-                const data = await res.json();
-                window.MOSTRAR_PRECIOS = data.mostrarPrecios;
-            } catch (e) {
-                console.error("No se pudo obtener la configuración de precios", e);
-            }
-
-            // Continuamos con tu lógica de acceso y carga
-            if (localStorage.getItem('magal_acceso_catalogo') !== 'true') {
-                document.getElementById('login-modal').style.display = 'flex';
-            } else {
-                cargarCatalogo();
-            }
+    // Función unificada para inicializar todo correctamente en orden
+    async function inicializarCatalogo() {
+        try {
+            const res = await fetch('/catalogo/api/config-precios');
+            const data = await res.json();
+            // Aseguramos que sea estrictamente booleano (true o false)
+            window.MOSTRAR_PRECIOS = Boolean(data.mostrarPrecios);
+        } catch (e) {
+            console.error("No se pudo obtener la configuración de precios", e);
         }
 
-        // Ejecutamos la inicialización al abrir la página
-        inicializarCatalogo();
+        // Validamos el acceso y cargamos el catálogo solo DESPUÉS de tener la configuración lista
+        if (localStorage.getItem('magal_acceso_catalogo') !== 'true') {
+            document.getElementById('login-modal').style.display = 'flex';
+        } else {
+            cargarCatalogo();
+        }
+    }
+
+    // Única ejecución al cargar la página
+    inicializarCatalogo();
 
         if (localStorage.getItem('magal_acceso_catalogo') !== 'true') {
             document.getElementById('login-modal').style.display = 'flex';

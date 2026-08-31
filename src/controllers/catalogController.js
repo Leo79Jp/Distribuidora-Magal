@@ -8,16 +8,20 @@ const PDFDocument = require('pdfkit');
 const fs = require('fs');
 const path = require('path');
 // 1. Mostrar la vista del catálogo
-exports.getCatalogView = (req, res) => {
-    // Obtenemos la configuración actual de los precios
-    const config = imageController.obtenerConfigCatalogo();
-    
-    res.render('catalog/index', { 
-        user: null, 
-        mostrarPrecios: config.mostrarPrecios // <-- Lo pasamos a la vista
-    });
+exports.getCatalogView = async (req, res) => {
+    try {
+        const result = await db.query('SELECT show_prices FROM settings WHERE id = 1');
+        const mostrarPrecios = result.rows.length > 0 ? result.rows[0].show_prices : true;
+        
+        res.render('catalog/index', { 
+            user: null, 
+            mostrarPrecios: Boolean(mostrarPrecios)
+        });
+    } catch (err) {
+        console.error('Error al cargar la vista del catálogo:', err);
+        res.render('catalog/index', { user: null, mostrarPrecios: true });
+    }
 };
-
 // 2. API para validar la contraseña compartida
 exports.postVerifyPassword = (req, res) => {
     const { password } = req.body;
@@ -51,13 +55,16 @@ exports.getProductsApi = async (req, res) => {
         res.status(500).json({ error: 'Error interno del servidor' });
     }
 };
+
 // NUEVA API para que el catálogo consulte si debe mostrar los precios
-exports.getConfigApi = (req, res) => {
+exports.getConfigApi = async (req, res) => {
     try {
-        const config = imageController.obtenerConfigCatalogo();
-        res.json({ mostrarPrecios: config ? config.mostrarPrecios : true });
+        const result = await db.query('SELECT show_prices FROM settings WHERE id = 1');
+        const mostrarPrecios = result.rows.length > 0 ? result.rows[0].show_prices : true;
+        res.json({ mostrarPrecios: Boolean(mostrarPrecios) });
     } catch (err) {
-        res.json({ mostrarPrecios: true }); // Por defecto si hay error
+        console.error('Error en API de config:', err);
+        res.json({ mostrarPrecios: true });
     }
 };
 
